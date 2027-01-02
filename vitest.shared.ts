@@ -51,5 +51,10 @@ export default defineConfig({
       concurrent: true,
       shuffle: true,
     },
+    /*
+     * CI tests every package at once on a few cores, which makes a test about ten times slower than on
+     * a laptop. The default of five seconds then fails random-input tests that are only waiting.
+     */
+    testTimeout: 30_000,
   },
 });

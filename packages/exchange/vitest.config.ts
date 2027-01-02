@@ -1,4 +1,4 @@
-import {defineConfig, mergeConfig} from 'vitest/config';
+import {configDefaults, defineConfig, mergeConfig} from 'vitest/config';
 import baseConfig from '../../vitest.shared.ts';
 
 export default mergeConfig(
@@ -11,6 +11,8 @@ export default mergeConfig(
         // in them (e.g. type assertions, non-null assertions).
         exclude: ['fixtures/**', 'src/broker/alpaca/demo/**', 'src/broker/trading212/demo/**'],
       },
+      // Stryker keeps a backup of the sources there while it mutates them, tests included.
+      exclude: [...configDefaults.exclude, '.stryker-tmp/**'],
     },
   })
 );
