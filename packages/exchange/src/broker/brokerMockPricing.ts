@@ -12,6 +12,17 @@ export function roundDownToIncrement(value: Big, increment: Big) {
   return value.div(increment).round(0, Big.roundDown).mul(increment);
 }
 
+const RoundingDown = Big();
+RoundingDown.RM = Big.roundDown;
+
+/**
+ * The units an amount of cash buys. A division that does not come out even is cut off rather than
+ * rounded to the nearest, because buying a hair more than was paid for leaves the account in debt.
+ */
+export function unitsFor(cash: Big, price: Big) {
+  return new Big(new RoundingDown(cash).div(price));
+}
+
 /** Market orders pay for immediacy: the fill lands worse than the candle open, never better. */
 export function marketFillPrice(side: OrderSide, candle: CandleRange, slippageRate: Big, clamp: boolean) {
   if (side === OrderSide.BUY) {

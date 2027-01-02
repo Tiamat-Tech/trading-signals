@@ -227,6 +227,16 @@ describe('BrokerMock', () => {
       expect(balances.base.eq(fill?.size ?? 0)).toBe(true);
     });
 
+    it('never owes a rounding error after spending all cash', async () => {
+      const exchange = createExchange('0', '1');
+      await exchange.placeMarketOrder(pair, {side: OrderSide.BUY, size: '1', sizeInCounter: true});
+
+      exchange.processCandle(createCandle({close: '15.53', open: '15.53'}));
+
+      const balances = await exchange.getAvailableBalances(pair);
+      expect(balances.counter.gte(0), `"${balances.counter.toFixed()}" is left`).toBe(true);
+    });
+
     it('buys only what the cash pays for when the next candle opens higher', async () => {
       const exchange = createExchange('0', '1002.5');
       exchange.processCandle(createCandle({close: '100', open: '100'}));

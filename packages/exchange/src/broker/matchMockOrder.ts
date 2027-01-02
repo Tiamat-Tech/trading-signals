@@ -8,7 +8,13 @@ import {
   type PendingOrder,
   type TradingRules,
 } from './Broker.js';
-import {limitFillPrice, marketFillPrice, roundDownToIncrement, stopTriggerPrice} from './brokerMockPricing.js';
+import {
+  limitFillPrice,
+  marketFillPrice,
+  roundDownToIncrement,
+  stopTriggerPrice,
+  unitsFor,
+} from './brokerMockPricing.js';
 
 export interface MockCosts {
   clampSlippage: boolean;
@@ -83,7 +89,7 @@ export function matchMockOrder(order: PendingOrder, candle: Candle, costs: MockC
     const grossCounter = new Big(order.size);
     const netCounter = grossCounter.div(new Big(1).plus(feeRate));
     fee = grossCounter.minus(netCounter);
-    size = netCounter.div(fillPrice).toFixed();
+    size = unitsFor(netCounter, fillPrice).toFixed();
   } else {
     const requested = new Big(order.size);
     const filled =
